@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pt
+block_structures/
+block_structures_4pass/
+center_comparison/
+*.zip

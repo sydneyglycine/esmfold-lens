@@ -1,0 +1,9 @@
+# Colab already provides torch, transformers, numpy, pandas and matplotlib; the notebook installs biopython.
+# torch and transformers are pinned to the versions the code was tested against (on a small random-weight
+# model with ESMFold's architecture). Replace these with the versions from a real Colab run before release.
+torch==2.15.0
+transformers==5.27.1
+biopython
+numpy
+pandas
+matplotlib
