@@ -2,6 +2,8 @@
 
 Watch what ESMFold's folding trunk "knows" at each of its 48 blocks, using the model's own decoders.
 
+![ESMFold predicts the structure of ubiquitin](figures/Ubfold_cropped.gif)
+
 ![T4 lysozyme read out of each trunk block](figures/t4l_blocks.png)
 
 *T4 lysozyme, one pass of the trunk. Each panel is the structure module's output when handed the (centered) state of one block, drawn as a CA trace and superposed on the last block's structure; the number is the CA RMSD to it. An animated version is in [figures/T4lysfold_cropped.gif](figures/T4lysfold_cropped.gif).*
