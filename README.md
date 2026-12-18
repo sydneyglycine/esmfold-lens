@@ -2,7 +2,7 @@
 
 Watch what ESMFold's folding trunk "knows" at each of its 48 blocks, using the model's own decoders.
 
-<img src="figures/Ubfold_cropped.gif" width="400">
+<img src="figures/Ubfold_cropped.gif" width="400" alt="Ubiquitin read out of each trunk block, animated">
 
 
 ![T4 lysozyme read out of each trunk block](figures/t4l_blocks.png)
@@ -60,6 +60,19 @@ rows = S.block_structures(trunk, slens, my_sequence, name="my_protein")   # PDBs
 ## Related work
 
 Lu et al. 2026, [arXiv:2602.06020](https://arxiv.org/abs/2602.06020), study ESMFold's trunk with linear probes for residue distances and with activation patching and steering. This repository takes a different route: instead of training probes, it decodes every block with ESMFold's own distogram head and structure module, so each block gives a contact map and a full 3D structure.
+
+## How this was made, and how far to trust it
+
+Most of the code here was written by Claude. I'm a biochemist, not a programmer, so read the code with that in mind: trust, but verify.
+
+The checks the results rest on:
+
+- Each block's distance map is scored against T4 lysozyme's crystal structure (2LZM), not only against ESMFold's own final answer.
+- A scrambled version of the sequence goes through the same lens as a control, so finding contacts in a scrambled chain doesn't count as knowing the fold.
+- The walkthrough runs one pass of the trunk, so block 0 isn't already carrying the recycled answer.
+- Early block structures aren't real molecules (they're crushed and full of clashes), so for early blocks the contact map is the readout to trust.
+
+If something looks wrong, please open an issue.
 
 ## License
 
